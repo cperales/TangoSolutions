@@ -131,11 +131,16 @@ def reduce_and_reconstruct(tango_board, n_cells):
 
 
 def find_minimum_board(tango_board):
+    """Remove 1, 2, 3, ... cells and return (n_removed, puzzle) for the LAST puzzle that still
+    had exactly one solution. (It used to return the board of the first failing attempt, so
+    most puzzles had 2+ solutions.)"""
+    last_unique = (0, deepcopy(tango_board))  # 0 removed cells: trivially unique
     for n_cells in range(1, 37):
         unique_sols, reduced_board = reduce_and_reconstruct(tango_board, n_cells)
         if len(unique_sols) != 1:
-            return n_cells - 1, reduced_board
-    return n_cells, reduced_board
+            break
+        last_unique = (n_cells, reduced_board)
+    return last_unique
 
 
 def save_solution(board, filepath):
@@ -247,7 +252,8 @@ if __name__ == '__main__':
     # save_sols(unique_sols, 'solutions')
 
     # # Load and reconstruct solution
-    n_unique = len(os.listdir('solutions'))  
+    random.seed(0)  # reproducible puzzle generation
+    n_unique = len(os.listdir('solutions'))
     n_cells = 10
     array_n_cells = np.empty(n_unique)
     os.makedirs('data', exist_ok=True)
