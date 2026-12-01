@@ -1,0 +1,11 @@
+# LLM fine-tuning pipeline. Install torch separately for Pascal GPUs (GTX 10xx):
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu126
+numpy
+scikit-learn
+matplotlib
+transformers
+trl
+peft
+datasets
+accelerate
+plotext==5.3.2
