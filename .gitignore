@@ -8,3 +8,6 @@ alternate_game.py
 *.png
 *.prof
 *.pth
+llm_data/
+models/llm/
+solutions_bank.npy
